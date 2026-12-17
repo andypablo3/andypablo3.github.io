@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>91熊猫tv_91熊猫tv直播平台_91熊猫tv直播间</title>
+<meta name="description" content="91熊猫tv是面向主播与观众的综合直播间平台，提供91熊猫tv直播平台入口、热门直播间、主播榜单与开播指南，帮助用户快速了解91熊猫tv。">
+<meta name="keywords" content="91熊猫tv,91熊猫tv直播平台,91熊猫tv直播间,熊猫tv,直播间">
+<meta property="og:title" content="91熊猫tv_91熊猫tv直播平台_91熊猫tv直播间">
+<meta property="og:description" content="91熊猫tv品牌官网：直播间、主播榜单、开播指南与常见问题一站式了解。">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#4f3cc9;
+  --brand-2:#7a5cff;
+  --accent:#ff5d7a;
+  --ink:#161327;
+  --muted:#5b5670;
+  --line:#e6e3f2;
+  --bg:#f7f6fd;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(79,60,201,.10);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  line-height:1.75;font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+.container{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:var(--brand);color:#fff;padding:.6rem 1rem;border-radius:8px;z-index:99}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;letter-spacing:.5px}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800}
+.nav ul{display:flex;gap:1.35rem;font-size:.95rem}
+.nav a{color:var(--muted);padding:.35rem 0;border-bottom:2px solid transparent;transition:.25s}
+.nav a:hover,.nav a:focus{color:var(--brand);border-color:var(--brand);outline:none}
+.header-actions{display:flex;align-items:center;gap:.6rem}
+.mini-search{display:flex;align-items:center;gap:.4rem;background:#f1eefd;border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem}
+.mini-search input{border:0;background:transparent;outline:none;width:9.5rem;font-size:.88rem;color:var(--ink)}
+.mini-search button{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.3rem .75rem;font-size:.82rem;cursor:pointer}
+.mini-search button:hover{background:#3f2fb0}
+.nav-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;width:42px;height:40px;cursor:pointer;font-size:1.1rem;color:var(--brand)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 380px at 12% -10%,#e5defd 0%,transparent 60%),radial-gradient(700px 340px at 92% 8%,#ffe1e8 0%,transparent 62%),#fff}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding:3.6rem 0 3.2rem}
+.hero h1{font-size:clamp(1.85rem,3.6vw,2.7rem);line-height:1.28;margin:0 0 1rem;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{color:var(--muted);font-size:1.02rem;margin:0 0 1.4rem;max-width:34rem}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.tag{background:#f0edfe;color:var(--brand);border-radius:999px;padding:.3rem .85rem;font-size:.82rem;border:1px solid #e2dbfb}
+.btn{display:inline-flex;align-items:center;gap:.45rem;border:0;border-radius:999px;padding:.75rem 1.5rem;font-size:.95rem;cursor:pointer;transition:.25s;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:var(--shadow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(79,60,201,.28)}
+.btn-ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn-ghost:hover{background:#f0edfe}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:22px;box-shadow:0 22px 50px rgba(28,20,80,.18);aspect-ratio:4/3;object-fit:cover}
+.live-badge{position:absolute;bottom:-14px;left:-14px;background:#fff;border-radius:14px;padding:.7rem 1rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.6rem;font-size:.86rem;border:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 4px rgba(255,59,92,.18);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,59,92,0)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.4rem 0 2.6rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;text-align:center;transition:.25s}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d8cffa}
+.stat b{display:block;font-size:1.55rem;color:var(--brand);letter-spacing:.5px}
+.stat span{font-size:.85rem;color:var(--muted)}
+
+/* sections */
+section{padding:2.8rem 0}
+.section-head{max-width:46rem;margin-bottom:1.8rem}
+.eyebrow{display:inline-block;font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:1.5px;margin-bottom:.5rem}
+h2{font-size:clamp(1.4rem,2.5vw,1.95rem);margin:0 0 .7rem;line-height:1.35}
+.section-head p{color:var(--muted);margin:0}
+h3{font-size:1.08rem;margin:0 0 .5rem}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.4rem}
+.chip{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:.42rem 1rem;font-size:.88rem;cursor:pointer;transition:.2s;font-family:inherit}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-selected="true"],.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.result-tip{font-size:.85rem;color:var(--muted);margin-bottom:1rem}
+
+/* cards grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.28s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(28,20,80,.13);border-color:#d8cffa}
+.card-img{position:relative;overflow:hidden}
+.card-img img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.card:hover .card-img img{transform:scale(1.06)}
+.card-tag{position:absolute;top:.7rem;left:.7rem;background:rgba(255,59,92,.92);color:#fff;font-size:.75rem;padding:.18rem .6rem;border-radius:6px;letter-spacing:.5px}
+.card-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body p{margin:0;color:var(--muted);font-size:.9rem}
+.card-meta{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line)}
+.card-actions{display:flex;align-items:center;gap:.5rem}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .7rem;font-size:.8rem;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;gap:.3rem;transition:.2s;font-family:inherit}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+.icon-btn.liked{background:#ffe6ec;border-color:#ffb3c4;color:#e0224a}
+.icon-btn.saved{background:#eae6ff;border-color:#c6b8ff;color:var(--brand)}
+
+/* two-col */
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:1.6rem;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.panel h3{margin-bottom:.8rem}
+.list-check li{position:relative;padding-left:1.6rem;margin-bottom:.7rem;color:var(--muted);font-size:.95rem}
+.list-check li::before{content:"";position:absolute;left:0;top:.55rem;width:9px;height:9px;border-radius:3px;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+
+/* ranking */
+.rank{display:grid;gap:.75rem}
+.rank-item{display:grid;grid-template-columns:44px 1fr auto;gap:1rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem 1.05rem;transition:.25s}
+.rank-item:hover{border-color:#d8cffa;box-shadow:var(--shadow);transform:translateX(4px)}
+.rank-no{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;background:#b9b2d8;font-size:.9rem}
+.rank-item:nth-child(1) .rank-no{background:linear-gradient(135deg,#ffb024,#ff6a3d)}
+.rank-item:nth-child(2) .rank-no{background:linear-gradient(135deg,#8fa7ff,#5f6de0)}
+.rank-item:nth-child(3) .rank-no{background:linear-gradient(135deg,#ff8fa3,#e0356a)}
+.rank-item h3{margin:0;font-size:1rem}
+.rank-item p{margin:.15rem 0 0;font-size:.85rem;color:var(--muted)}
+.rank-heat{font-size:.82rem;color:var(--accent);font-weight:700;white-space:nowrap}
+
+/* FAQ */
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq summary{cursor:pointer;padding:1rem 1.2rem;font-weight:600;font-size:.98rem;display:flex;justify-content:space-between;gap:1rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--brand);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq details p{margin:0;padding:0 1.2rem 1.1rem;color:var(--muted);font-size:.93rem}
+
+/* guide */
+.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;transition:.25s}
+.guide:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.guide b{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#f0edfe;color:var(--brand);margin-bottom:.7rem;font-size:.95rem}
+.guide p{margin:.2rem 0 0;color:var(--muted);font-size:.9rem}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,#2b2060,#4f3cc9 55%,#7a5cff);color:#fff;border-radius:24px;padding:2.6rem 2rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;margin:1rem 0 2.6rem}
+.cta h2{color:#fff;margin-bottom:.6rem}
+.cta p{color:#e4defe;margin:0 0 1.3rem}
+.cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.14)}
+.cta-img img{border-radius:16px;aspect-ratio:3/2;object-fit:cover}
+
+/* article */
+.article{padding:2.8rem 0 1rem}
+.article-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:start}
+.prose h2{margin-top:1.6rem}
+.prose p{color:var(--muted);font-size:.98rem}
+.prose h3{margin-top:1.2rem;color:var(--ink)}
+.sticky{position:sticky;top:84px;display:grid;gap:1rem}
+.mini-stat{display:flex;justify-content:space-between;font-size:.9rem;padding:.55rem 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+.mini-stat:last-child{border-bottom:0}
+
+/* footer */
+.site-footer{background:#1b1730;color:#c9c3e0;padding:3rem 0 1.6rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr .8fr .8fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer a{color:#c9c3e0;font-size:.9rem;transition:.2s}
+.site-footer a:hover{color:#fff}
+.site-footer li{margin-bottom:.45rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;font-size:.82rem;color:#9a93b8}
+
+/* toast & back to top */
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);background:#1b1730;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:80;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{position:fixed;right:1.3rem;bottom:1.3rem;width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:70;box-shadow:0 10px 24px rgba(79,60,201,.35)}
+.to-top.show{opacity:1;pointer-events:auto}
+@media (max-width:1024px){
+  .hero-grid,.two-col,.article-grid,.cta{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .guide-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cta-img{order:-1}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .nav.open{max-height:340px}
+  .nav ul{flex-direction:column;gap:0;padding:.5rem 5vw 1rem}
+  .nav li{border-bottom:1px solid var(--line)}
+  .nav a{display:block;padding:.85rem 0}
+  .mini-search input{width:6.2rem}
+  .hero-grid{padding:2.4rem 0}
+  .grid,.guide-grid,.footer-grid{grid-template-columns:1fr}
+  .live-badge{left:.5rem;bottom:.5rem}
+  .section-head{margin-bottom:1.2rem}
+  section{padding:2rem 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="91熊猫tv首页">
+      <span class="logo-mark">91</span>
+      <span>91熊猫tv</span>
+    </a>
+    <nav class="nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#hot">热门直播间</a></li>
+        <li><a href="#rank">主播榜单</a></li>
+        <li><a href="#guide">开播指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#about">关于我们</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <form class="mini-search" id="searchForm" role="search">
+        <label for="searchInput" class="skip">搜索直播间</label>
+        <input id="searchInput" type="search" placeholder="搜索直播间 / 主播" autocomplete="off">
+        <button type="submit">搜索</button>
+      </form>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <h1>91熊猫tv，让每一场<em>直播</em>都有温度</h1>
+        <p>91熊猫tv是一个聚集了娱乐、游戏、音乐与生活分享的直播间平台。在这里，你可以找到热门直播间，了解主播开播时间、直播间氛围和观众互动方式，也能获取面向新主播的开播指南与平台规则解读。</p>
+        <div class="hero-tags">
+          <span class="tag">高活跃直播间</span>
+          <span class="tag">主播成长体系</span>
+          <span class="tag">低延迟观看</span>
+          <span class="tag">多端同步</span>
+        </div>
+        <a class="btn btn-primary" href="#hot">浏览热门直播间 →</a>
+        <a class="btn btn-ghost" href="#guide">了解开播指南</a>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80" alt="91熊猫tv直播间现场，主播在镜头前与观众互动" loading="lazy" width="900" height="675">
+        <div class="live-badge"><span class="dot" aria-hidden="true"></span><span>当前在线直播间 1,286 个</span></div>
+      </div>
+    </div>
+    <div class="container stats" aria-label="平台数据概览">
+      <div class="stat"><b>1,286</b><span>正在直播的直播间</span></div>
+      <div class="stat"><b>38 万</b><span>日活跃观众</span></div>
+      <div class="stat"><b>2,640</b><span>签约与认证主播</span></div>
+      <div class="stat"><b>99.6%</b><span>直播画面稳定率</span></div>
+    </div>
+  </section>
+
+  <section class="container" id="hot">
+    <div class="section-head">
+      <span class="eyebrow">HOT ROOMS</span>
+      <h2>热门直播间推荐</h2>
+      <p>按内容类别浏览 91熊猫tv直播间，点击筛选标签可以即时缩小范围。每个直播间都标注了主题、主播风格与当前观众热度，方便你在几秒内找到想看的直播内容。</p>
+    </div>
+    <div class="filter-bar" id="filterBar" role="tablist" aria-label="直播间类别筛选">
+      <button class="chip active" data-cat="all" role="tab" aria-selected="true">全部</button>
+      <button class="chip" data-cat="game" role="tab" aria-selected="false">游戏竞技</button>
+      <button class="chip" data-cat="music" role="tab" aria-selected="false">音乐才艺</button>
+      <button class="chip" data-cat="talk" role="tab" aria-selected="false">聊天互动</button>
+      <button class="chip" data-cat="life" role="tab" aria-selected="false">生活分享</button>
+    </div>
+    <p class="result-tip" id="resultTip" aria-live="polite">共展示 6 个直播间</p>
+
+    <div class="grid" id="cardGrid">
+      <article class="card" data-cat="game" data-title="峡谷节奏 游戏直播间">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="91熊猫tv游戏直播间，选手正在操作角色进行对局解说" loading="lazy" width="800" height="500">
+          <span class="card-tag">直播中</span>
+        </div>
+        <div class="card-body">
+          <h3>峡谷节奏 · 上分实况</h3>
+          <p>主播以清晰的节奏讲解对局思路，适合想提升段位的观众，弹幕提问基本都能得到回应。</p>
+          <div class="card-meta">
+            <span>游戏竞技 · 2.4 万人气</span>
+            <div class="card-actions">
+              <button class="icon-btn js-like" data-count="128">♥ <span>128</span></button>
+              <button class="icon-btn js-save">☆ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="music" data-title="夜听民谣 音乐直播间">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="91熊猫tv音乐直播间，主播手持吉他弹唱民谣现场" loading="lazy" width="800" height="500">
+          <span class="card-tag">直播中</span>
+        </div>
+        <div class="card-body">
+          <h3>夜听民谣 · 吉他弹唱</h3>
+          <p>每晚固定时段开播的民谣专场，观众可点歌、连麦合唱，直播间音质经过专门优化。</p>
+          <div class="card-meta">
+            <span>音乐才艺 · 1.8 万人气</span>
+            <div class="card-actions">
+              <button class="icon-btn js-like" data-count="96">♥ <span>96</span></button>
+              <button class="icon-btn js-save">☆ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="talk" data-title="深夜电台 聊天直播间">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80" alt="91熊猫tv聊天直播间，主播在麦克风前与观众进行深夜电台式对话" loading="lazy" width="800" height="500">
+          <span class="card-tag">直播中</span>
+        </div>
+        <div class="card-body">
+          <h3>深夜电台 · 陪聊不打烊</h3>
+          <p>慢节奏聊天直播间，适合下班后放松，主播擅长情感话题与日常趣事分享。</p>
+          <div class="card-meta">
+            <span>聊天互动 · 1.5 万人气</span>
+            <div class="card-actions">
+              <button class="icon-btn js-like" data-count="74">♥ <span>74</span></button>
+              <button class="icon-btn js-save">☆ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="life" data-title="厨房手记 生活直播间">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&q=80" alt="91熊猫tv生活分享直播间，主播正在展示家常菜做法" loading="lazy" width="800" height="500">
+          <span class="card-tag">直播中</span>
+        </div>
+        <div class="card-body">
+          <h3>厨房手记 · 家常菜教学</h3>
+          <p>边做边讲的家常菜直播，适合新手跟着学，弹幕会同步提示火候与调味细节。</p>
+          <div class="card-meta">
+            <span>生活分享 · 1.1 万人气</span>
+            <div class="card-actions">
+              <button class="icon-btn js-like" data-count="62">♥ <span>62</span></button>
+              <button class="icon-btn js-save">☆ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="game" data-title="竞技解说 电竞赛事直播间">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=800&q=80" alt="91熊猫tv电竞赛事直播间，解说员在演播室分析比赛数据" loading="lazy" width="800" height="500">
+          <span class="card-tag">直播中</span>
+        </div>
+        <div class="card-body">
+          <h3>竞技解说 · 赛事二路</h3>
+          <p>聚焦赛事实时解说与赛后复盘，数据面板与关键镜头回放同步呈现，适合赛事观众。</p>
+          <div class="card-meta">
+            <span>游戏竞技 · 2.0 万人气</span>
+            <div class="card-actions">
+              <button class="icon-btn js-like" data-count="110">♥ <span>110</span></button>
+              <button class="icon-btn js-save">☆ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="music" data-title="舞蹈排练 才艺直播间">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=80" alt="91熊猫tv才艺直播间，舞者在排练厅展示舞蹈动作" loading="lazy" width="800" height="500">
+          <span class="card-tag">直播中</span>
+        </div>
+        <div class="card-body">
+          <h3>舞蹈排练 · 每日成品舞</h3>
+          <p>从基础动作拆解到成品舞完整演示，直播间会定期发起合拍挑战，互动氛围活跃。</p>
+          <div class="card-meta">
+            <span>音乐才艺 · 1.3 万人气</span>
+            <div class="card-actions">
+              <button class="icon-btn js-like" data-count="85">♥ <span>85</span></button>
+              <button class="icon-btn js-save">☆ 收藏</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="container" id="rank">
+    <div class="section-head">
+      <span class="eyebrow">RANKING</span>
+      <h2>91熊猫tv主播榜与本周热力</h2>
+      <p>榜单综合直播间平均停留时长、互动率与内容更新频率生成，每周更新一次，帮助观众发现稳定输出优质内容的主播。</p>
+    </div>
+    <div class="rank">
+      <div class="rank-item">
+        <span class="rank-no">1</span>
+        <div><h3>阿岚的吉他房</h3><p>音乐才艺类主播，连续四周稳定开播，点歌互动率居平台前列。</p></div>
+        <span class="rank-heat">热度 98.2</span>
+      </div>
+      <div class="rank-item">
+        <span class="rank-no">2</span>
+        <div><h3>小北说游戏</h3><p>擅长战术复盘与新手教学，直播间弹幕回复率超过八成。</p></div>
+        <span class="rank-heat">热度 95.7</span>
+      </div>
+      <div class="rank-item">
+        <span class="rank-no">3</span>
+        <div><h3>一碗夜话</h3><p>聊天互动类主播，每场直播平均在线时长 46 分钟，粘性表现突出。</p></div>
+        <span class="rank-heat">热度 93.4</span>
+      </div>
+      <div class="rank-item">
+        <span class="rank-no">4</span>
+        <div><h3>厨房里的老周</h3><p>生活分享类主播，围绕家常菜与厨房收纳展开，内容实用性强。</p></div>
+        <span class="rank-heat">热度 90.1</span>
+      </div>
+      <div class="rank-item">
+        <span class="rank-no">5</span>
+        <div><h3>赛事二路组</h3><p>赛事解说团队账号，赛程期间保持高频更新，观众反馈良好。</p></div>
+        <span class="rank-heat">热度 88.6</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="two-col">
+      <div class="panel">
+        <h3>为什么观众选择 91熊猫tv直播间</h3>
+        <ul class="list-check">
+          <li>直播间分类清晰：游戏竞技、音乐才艺、聊天互动、生活分享四大方向，按兴趣直达。</li>
+          <li>画面与音质双优化：适应不同带宽的自适应清晰度，弱网环境下依旧保持连贯播放。</li>
+          <li>互动工具完整：弹幕、点赞、礼物、连麦与投票工具，支持直播间营造话题氛围。</li>
+          <li>开播信息公开：主播开播时间与固定栏目提前公示，方便观众安排观看计划。</li>
+          <li>内容审核严格：直播间实行巡查与举报双机制，违规内容会被快速处理。</li>
+          <li>多端同步：手机、平板与电脑端观看进度与收藏列表保持一致。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>平台运行状态</h3>
+        <p style="color:var(--muted);font-size:.93rem;margin:0 0 .8rem">以下数据为 2026 年 12 月 3 日 的实时概览，来源于 91熊猫tv 直播间调度中心。</p>
+        <div class="mini-stat"><span>在线直播间</span><b>1,286</b></div>
+        <div class="mini-stat"><span>平均首帧耗时</span><b>0.9 秒</b></div>
+        <div class="mini-stat"><span>弹幕平均延迟</span><b>0.4 秒</b></div>
+        <div class="mini-stat"><span>今日新开播主播</span><b>217 位</b></div>
+        <div class="mini-stat"><span>违规内容处理率</span><b>100%</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="guide">
+    <div class="section-head">
+      <span class="eyebrow">CREATOR GUIDE</span>
+      <h2>91熊猫tv开播指南</h2>
+      <p>如果你准备在 91熊猫tv 开设自己的直播间，下面四个步骤可以帮你更快完成开播准备，并让内容在初期就获得稳定曝光。</p>
+    </div>
+    <div class="guide-grid">
+      <div class="guide">
+        <b>01</b>
+        <h3>完成账号认证</h3>
+        <p>绑定手机号并完成实名认证，选择内容方向，系统会据此推荐合适的直播间分区与栏目。</p>
+      </div>
+      <div class="guide">
+        <b>02</b>
+        <h3>配置推流环境</h3>
+        <p>使用平台推流工具或常见直播软件，按推荐码率与分辨率设置画面参数，先做本地测试再正式开播。</p>
+      </div>
+      <div class="guide">
+        <b>03</b>
+        <h3>设计开播栏目</h3>
+        <p>为直播间设定固定时段与主题栏目，例如每周三的问答专场，有助于培养观众观看习惯。</p>
+      </div>
+      <div class="guide">
+        <b>04</b>
+        <h3>关注互动数据</h3>
+        <p>通过后台查看停留时长、互动率与回放表现，持续优化直播节奏和话题设置。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta">
+      <div>
+        <h2>想在自己的直播间里遇见更多观众吗？</h2>
+        <p>91熊猫tv为新主播提供栏目策划建议、推流参数模板与互动工具说明。完成认证后即可创建直播间，第二天就能看到完整的观众数据反馈。</p>
+        <a class="btn btn-primary" href="#faq">查看开播常见问题</a>
+        <a class="btn btn-ghost" href="#about">了解平台规则</a>
+      </div>
+      <div class="cta-img">
+        <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=800&q=80" alt="91熊猫tv主播在布置好自己的直播间灯位后进行开播测试" loading="lazy" width="800" height="533">
+      </div>
+    </div>
+  </section>
+
+  <section class="container article" id="about">
+    <div class="article-grid">
+      <div class="prose">
+        <span class="eyebrow">ABOUT 91熊猫TV</span>
+        <h2>了解 91熊猫tv：从直播间到内容社区</h2>
+        <p>91熊猫tv 是一个以直播间为核心的内容平台。与单纯的观看工具不同，这里更强调“内容—主播—观众”三者之间的持续关系。每个直播间都有自己的栏目节奏、固定观众和互动方式，观众进入后能很快理解当前内容在发生什么，主播也在一次次开播中积累稳定的观众群体。</p>
+        <h3>直播间内容的多样性与秩序</h3>
+        <p>平台把直播间划分为游戏竞技、音乐才艺、聊天互动与生活分享四个主要方向，同时保留了栏目化的组织方式。游戏直播间强调实时解说与战术复盘，音乐直播间注重音质与点歌互动，聊天直播间偏向陪伴式交流，生活分享直播间则关注实用技巧。方向清晰之后，观众的选择成本显著降低，主播也更容易被感兴趣的观众找到。</p>
+        <h3>主播成长：从第一场到稳定开播</h3>
+        <p>91熊猫tv直播间提供的数据面板会显示每一场的观众来源、平均停留时长、互动密度与回放观看情况。新手主播常遇到的问题是“说完一段话之后不知道接什么”，平台根据数据反馈建议把内容拆成小段落，每段都留出回应弹幕的时间。这样调整之后，直播间的互动率通常会有明显改善，观众也更容易形成观看习惯。</p>
+        <h3>观看体验与稳定性</h3>
+        <p>在 91熊猫tv直播平台上，播放器会依据当前网络状况自动切换清晰度，弱网时优先保证画面连贯，网络顺畅时再逐步提高画质。弹幕、礼物与连麦请求走独立通道，减少与画面加载的相互影响。直播间的首帧耗时平均保持在 1 秒左右，观众点进直播间后不需要长时间等待。</p>
+        <h3>社区氛围与内容治理</h3>
+        <p>直播间范围内的互动由主播与平台共同维护。观众可以通过举报入口反馈违规内容，平台在收到反馈后进行核查处理，并向举报者反馈结果。对于恶意刷屏与人身攻击，系统会结合频率与语义进行识别，引导直播间回归正常交流。稳定的社区氛围反过来会提升主播的开播意愿，这是直播间长期运营的重要基础。</p>
+        <h3>面向不同观众的观看建议</h3>
+        <p>如果你想在 91熊猫tv 上找到适合自己的直播间，可以先从栏目类型入手：偏好技术交流可以关注游戏竞技类的教学型主播，喜欢放松可以选择聊天互动类直播间，想学点实用技巧则推荐生活分享分区。收藏之后，直播间开播会出现在个人关注列表里，不必担心错过固定栏目。</p>
+      </div>
+      <aside class="sticky">
+        <div class="panel">
+          <h3>平台速览</h3>
+          <div class="mini-stat"><span>内容方向</span><b>4 大分区</b></div>
+          <div class="mini-stat"><span>栏目化直播间</span><b>360+</b></div>
+          <div class="mini-stat"><span>平均首帧耗时</span><b>0.9 秒</b></div>
+          <div class="mini-stat"><span>多端支持</span><b>手机 / 平板 / PC</b></div>
+        </div>
+        <div class="panel">
+          <h3>品牌信息</h3>
+          <p style="color:var(--muted);font-size:.92rem;margin:0">名称：91熊猫tv<br>定位：直播间与主播内容平台<br>服务范围：直播间观看、主播开播与栏目运营<br>更新日期：2026-12-03</p>
+        </div>
+        <div class="panel">
+          <h3>分享本页</h3>
+          <p style="color:var(--muted);font-size:.92rem;margin:0 0 .8rem">把 91熊猫tv 页面地址复制给朋友，一起挑选想看的直播间。</p>
+          <button class="btn btn-ghost" id="copyBtn">复制页面链接</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="container faq" id="faq">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>常见问题</h2>
+      <p>关于 91熊猫tv 直播间观看、开播与账号使用的常见疑问，点击问题即可展开查看解答。</p>
+    </div>
+    <details>
+      <summary>91熊猫tv直播间支持哪些终端观看？</summary>
+      <p>支持手机、平板与电脑三种终端，账号登录后收藏列表与观看记录会自动同步，切换设备时可以继续观看之前关注的直播间。</p>
+    </details>
+    <details>
+      <summary>主播开播需要准备什么设备？</summary>
+      <p>基础配置包括一台摄像头、一个麦克风与稳定的网络。游戏与才艺类直播间建议额外配置补光灯和声卡，平台会提供推荐参数模板，开播前可先在本地测试画面与音量。</p>
+    </details>
+    <details>
+      <summary>为什么我的直播间人气波动比较大？</summary>
+      <p>人气与开播时段、栏目固定程度以及互动频率有关。建议固定每周开播时间，提前公示栏目主题，并在直播中保留回应弹幕的节奏，观众更容易形成稳定观看习惯。</p>
+    </details>
+    <details>
+      <summary>直播间里发现不合适的弹幕怎么处理？</summary>
+      <p>主播可在直播间对违规内容进行禁言或移除，观众也可以通过举报入口反馈。平台审核后会向举报者反馈处理结果，恶意刷屏将按规则进行限制。</p>
+    </details>
+    <details>
+      <summary>收藏的直播间开播时会有提醒吗？</summary>
+      <p>收藏后的直播间开播会出现在关注列表中，并可在设置中开启开播提醒。提醒方式支持站内消息与推送通知，可按需选择。</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>91熊猫tv</h3>
+        <p style="font-size:.9rem;line-height:1.9">91熊猫tv 专注于直播间与主播内容生态，提供游戏竞技、音乐才艺、聊天互动与生活分享等直播内容，帮助观众与主播建立长期连接。</p>
+      </div>
+      <div>
+        <h3>浏览</h3>
+        <ul>
+          <li><a href="#hot">热门直播间</a></li>
+          <li><a href="#rank">主播榜单</a></li>
+          <li><a href="#guide">开播指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>帮助</h3>
+        <ul>
+          <li><a href="#about">平台介绍</a></li>
+          <li><a href="#guide">推流设置</a></li>
+          <li><a href="#faq">举报与反馈</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与合作</h3>
+        <ul>
+          <li><a href="#about">主播入驻咨询</a></li>
+          <li><a href="#about">栏目策划支持</a></li>
+          <li><a href="#about">内容合作</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 91熊猫tv 版权所有</span>
+      <span>页面更新时间：2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var nav = document.getElementById('siteNav');
+  var toggle = document.getElementById('navToggle');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = '☰';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 类别筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  var tip = document.getElementById('resultTip');
+  function applyFilter(cat){
+    var count = 0;
+    cards.forEach(function(c){
+      var match = (cat === 'all' || c.getAttribute('data-cat') === cat);
+      c.style.display = match ? '' : 'none';
+      if(match) count++;
+    });
+    tip.textContent = '共展示 ' + count + ' 个直播间';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-selected','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-selected','true');
+      applyFilter(chip.getAttribute('data-cat'));
+    });
+  });
+
+  /* 搜索过滤 */
+  var form = document.getElementById('searchForm');
+  var input = document.getElementById('searchInput');
+  function runSearch(query){
+    query = query.trim().toLowerCase();
+    var count = 0;
+    cards.forEach(function(c){
+      var text = (c.getAttribute('data-title') + ' ' + c.textContent).toLowerCase();
+      var match = !query || text.indexOf(query) > -1;
+      c.style.display = match ? '' : 'none';
+      if(match) count++;
+    });
+    tip.textContent = query ? ('搜索“' + query + '”找到 ' + count + ' 个直播间') : ('共展示 ' + count + ' 个直播间');
+    chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-selected','false'); });
+    var allChip = document.querySelector('.chip[data-cat="all"]');
+    if(allChip){ allChip.classList.add('active'); allChip.setAttribute('aria-selected','true'); }
+    showToast(count ? '已筛选出 ' + count + ' 个直播间' : '没有匹配的直播间，试试其他关键词');
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); runSearch(input.value); });
+  input.addEventListener('input', function(){ runSearch(input.value); });
+
+  /* 点赞 */
+  document.querySelectorAll('.js-like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var liked = btn.classList.toggle('liked');
+      var n = parseInt(span.textContent, 10) || 0;
+      span.textContent = liked ? n + 1 : n - 1;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '已点赞该直播间' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.js-save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      showToast(saved ? '已收藏，开播时会出现在关注列表' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('页面链接已复制'); }, function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      showToast('请手动复制地址栏链接');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"91熊猫tv",
+      "url":"https://www.91pandatv.example/",
+      "inLanguage":"zh-CN",
+      "description":"91熊猫tv是面向主播与观众的综合直播间平台，提供热门直播间、主播榜单与开播指南。",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://www.91pandatv.example/?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Organization",
+      "name":"91熊猫tv",
+      "url":"https://www.91pandatv.example/",
+      "description":"91熊猫tv 直播间与主播内容平台，覆盖游戏竞技、音乐才艺、聊天互动与生活分享四大内容方向。",
+      "foundingDate":"2026-12-03"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"91熊猫tv直播间支持哪些终端观看？","acceptedAnswer":{"@type":"Answer","text":"支持手机、平板与电脑三种终端，账号登录后收藏列表与观看记录会自动同步。"}},
+        {"@type":"Question","name":"主播开播需要准备什么设备？","acceptedAnswer":{"@type":"Answer","text":"基础配置包括摄像头、麦克风与稳定的网络，平台会提供推流参数模板。"}},
+        {"@type":"Question","name":"收藏的直播间开播时会有提醒吗？","acceptedAnswer":{"@type":"Answer","text":"收藏后的直播间开播会出现在关注列表中，并可在设置中开启开播提醒。"}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
